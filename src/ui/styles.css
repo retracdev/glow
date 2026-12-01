@@ -321,37 +321,45 @@ body {
   transform: none;
 }
 
+/* Just the logo until hovered (or focused), then the label slides out beside it. */
 .tb-button.links-button {
   display: flex;
   align-items: center;
-  gap: 9px;
+  justify-content: flex-start;
   width: auto;
-  padding: 0 14px 0 12px;
+  padding: 0 11.5px;
   font-size: 13.5px;
   font-weight: 550;
   text-decoration: none;
   white-space: nowrap;
+  transition: background 0.18s, color 0.18s, transform 0.18s var(--ease), padding 0.32s var(--ease);
 }
 
 .links-icon {
   flex: none;
 }
 
-/* Too narrow to sit beside the main toolbar: keep just the logo. */
-@media (max-width: 1180px) {
-  .tb-button.links-button {
-    width: 42px;
-    padding: 0;
-    justify-content: center;
+.links-label {
+  display: block;
+  max-width: 0;
+  margin-left: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-width 0.32s var(--ease), margin-left 0.32s var(--ease), opacity 0.2s;
+}
+
+@media (min-width: 1181px) {
+  .tb-button.links-button:hover,
+  .tb-button.links-button:focus-visible {
+    padding: 0 14px 0 12px;
   }
 
-  .links-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+  .links-button:hover .links-label,
+  .links-button:focus-visible .links-label {
+    max-width: 160px;
+    margin-left: 9px;
+    opacity: 1;
+    transition: max-width 0.32s var(--ease), margin-left 0.32s var(--ease), opacity 0.24s 0.06s;
   }
 }
 
